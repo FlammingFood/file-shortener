@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Name Shortener</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔤 File Name Shortener</h1>
+            <p>Upload files and shorten their names with multiple pattern options</p>
+        </header>
+
+        <main>
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h2>Drag & Drop Your Files Here</h2>
+                    <p>or click to select a folder</p>
+                    <input type="file" id="fileInput" webkitdirectory multiple hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Browse Folder
+                    </button>
+                </div>
+            </section>
+
+            <!-- Options Section -->
+            <section class="options-section" id="optionsSection" style="display: none;">
+                <div class="options-grid">
+                    <!-- Shortening Pattern -->
+                    <div class="option-group">
+                        <label>📝 Shortening Pattern</label>
+                        <select id="shortenerType">
+                            <option value="initials">Initials (concrete_horror_1 → ch1)</option>
+                            <option value="first-letters">First 3 Letters (concrete_horror_1 → conhor1)</option>
+                            <option value="custom">Custom Pattern (specify indices)</option>
+                        </select>
+                        <input type="text" id="customPattern" placeholder="e.g., 0,2,4" style="display: none; margin-top: 8px;">
+                        <small id="patternHint"></small>
+                    </div>
+
+                    <!-- Download Structure -->
+                    <div class="option-group">
+                        <label>📦 Download Structure</label>
+                        <select id="downloadStructure">
+                            <option value="flat">Flat (all files in one folder)</option>
+                            <option value="preserve">Preserve Directory Structure</option>
+                        </select>
+                    </div>
+
+                    <!-- File Count -->
+                    <div class="option-group">
+                        <label>📊 Statistics</label>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Files:</span>
+                                <span class="stat-value" id="totalFiles">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Selected:</span>
+                                <span class="stat-value" id="selectedFiles">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Select All / Deselect All -->
+                <div class="selection-controls">
+                    <button class="btn btn-secondary" onclick="selectAllFiles()">✓ Select All</button>
+                    <button class="btn btn-secondary" onclick="deselectAllFiles()">✗ Deselect All</button>
+                </div>
+
+                <!-- File List -->
+                <div class="file-list-section">
+                    <h3>Files to Process</h3>
+                    <div class="file-list" id="fileList"></div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section">
+                    <h3>Preview</h3>
+                    <div class="preview-list" id="previewList"></div>
+                </div>
+
+                <!-- Download Button -->
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="downloadFiles()" id="downloadBtn">
+                        ⬇️ Download Renamed Files
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetAll()">
+                        ↺ Reset
+                    </button>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <section class="empty-state" id="emptyState" style="display: none;">
+                <p>📭 No files uploaded yet. Upload a folder to get started!</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>💡 Tip: Only non-folder files are included in the output</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
